@@ -35,10 +35,9 @@ jobs:
             echo "sdkmanager not found"
             exit 1
           fi
-          echo "$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "$SDK_ROOT" >> "$GITHUB_PATH"
-          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
 
       - name: Install Android packages
         run: |
