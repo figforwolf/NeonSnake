@@ -1,4 +1,8 @@
 
+      - name: Fix Java and Kotlin JVM targets
+        run: |
+          sed -i '/buildFeatures/i\    compileOptions {\n        sourceCompatibility = JavaVersion.VERSION_17\n        targetCompatibility = JavaVersion.VERSION_17\n    }\n    kotlinOptions {\n        jvmTarget = "17"\n    }\n' extracted/NeonSnake/app/build.gradle.kts
+
 name: Build Neon Snake APK
 
 on:
